@@ -22,7 +22,7 @@ func _ready():
 	$RegionBottom/DiscardSlot/Label.text = Lang.get_string("discards_slot")
 	start_game()
 	#skip tuto button
-	if LevelManager.current_level_data.name=="P1":
+	if LevelManager.current_level_data.name=="P1" and !Global.demo:
 		$btn_skip_tuto.visible = true
 		Effects.simple_hover_fx($btn_skip_tuto)
 		$btn_skip_tuto.connect("button_down",self,"on_click_skip_tuto")
@@ -34,7 +34,7 @@ func start_game():
 		UpgradeData.apply_upgrades()
 		yield(UpgradeData,"end_apply_upgrades")
 	yield(get_tree().create_timer(.5),"timeout")
-
+	
 	if Global.tuto: tutorial_sequence()
 	else: start_new_turn()
 

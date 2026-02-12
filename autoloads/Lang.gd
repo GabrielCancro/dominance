@@ -17,7 +17,7 @@ var Texts = {
 	"menu_upgrades":{"es":"Mejoras","en":"Upgrades"},
 	"menu_invasions":{"es":"Invasiónes","en":"Invasions"},
 	"lose_game":{"es":"Fuiste derrotado","en":"You were defeated"},
-	"win_game":{"es":"Has resistido","en":"You have survived"},
+	"win_game":{"es":"Haz resistido","en":"You have survived"},
 	"exit_battle_title":{"es":"Abandonar partida","en":"Retreat from battle"},
 	"exit_battle_text":{"es":"¿Deseas retirarte de esta batalla?","en":"Do you wish to withdraw from this battle?"},
 	"exit_battle_continue":{"es":"Continuar jugando","en":"Continue playing"},
@@ -50,6 +50,7 @@ var Texts = {
 	"good_weather":{"es":"buen clima","en":"good weather"},
 	"rain":{"es":"lluvia","en":"rain"},
 	"fog":{"es":"niebla","en":"fog"},
+	"low_gold":{"es":"FALTA ORO","en":"LOW GOLD"},
 	
 	"card_soldier_name":{"es":"Soldado","en":"Soldier"},
 	"card_soldier_desc":{"es":
@@ -173,7 +174,7 @@ var Texts = {
 		"en":"Welcome to dominance!\nThis is your tower. Your objective is to defend it and take care of it from monsters.",
 	},
 	"tutorial_gold":{
-		"es":"Te ensñaré cómo.\n¿Ves esa carta de oro? Hazle click.",
+		"es":"Te enseñaré cómo.\n¿Ves esa carta de oro? Hazle click.",
 		"en":"I'll show you how.\nSee that gold card? Click it.",
 	},
 	"tutorial_gold2":{
@@ -181,7 +182,7 @@ var Texts = {
 		"en":"See how you have earned gold. Gold is the currency of dominance. With it you can pay for everything!",
 	},
 	"tutorial_burn":{
-		"es":"También puedes ganar oro quemando cartas que no nos sirvan en este momento. Ves esa carta de tesoro? Dale al icono de fuego en ella.",
+		"es":"También puedes ganar oro quemando cartas que no te sirvan en este momento. Ves esa carta de tesoro? Dale al icono de fuego en ella.",
 		"en":"You can also earn gold by burning cards that are of no use to us at the moment. See that treasure card? Hit the fire icon on it.",
 	},
 	"tutorial_burn2":{
@@ -189,7 +190,7 @@ var Texts = {
 		"en":"When you burn a card you earn a coin. Burn that wind card too so we can have 4 coins.",
 	},
 	"tutorial_milician":{
-		"es":"Ahora que tenemos 4 monedas podemos pagar para reclutar una milicia. Has clic en la carta de milicia.",
+		"es":"Ahora que tenemos 4 monedas podemos pagar para reclutar una milicia. Haz clic en la carta de milicia.",
 		"en":"Now that we have 4 coins we can pay to recruit a militia. Click on the militia card.",
 	},
 	"tutorial_turn":{
@@ -212,8 +213,8 @@ var Texts = {
 		"es":"No dudes en volver a intentarlo, recuerda combinar tus mejoras para sacar ventaja!",
 		"en":"Don't hesitate to try again, remember to combine your upgrades to get the upper hand!"},
 	"end_demo_text":{
-		"es":"Gracias por jugar al DEMO de DOMINANCE, fue un trabajo dificil pero estamos contentos de que lo disfrutes!\n\nNo dudes en adquirir la version completa del juego con mas cartas, niveles y sistema de mejoras!",
-		"en":"Thank you for playing the DOMINANCE DEMO, it was a difficult job but we are glad you enjoyed it!\n\nDo not hesitate to purchase the full version of the game with more cards, levels and upgrade system!"},
+		"es":"Gracias por jugar al DEMO de DOMINANCE, fue un trabajo dificil pero estamos contentos de que lo disfrutes!",
+		"en":"Thank you for playing the DOMINANCE DEMO, it was a difficult job but we are glad you enjoyed it!"},
 
 	"eventmap_btn_rain":{
 		"es":"¡Llueve! Los rayos pueden caer en cualquier lugar, dañando unidades al azar",

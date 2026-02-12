@@ -250,7 +250,6 @@ autowrap = true
 visible = false
 
 [node name="LevelHint" parent="UI" instance=ExtResource( 2 )]
-visible = false
 
 [node name="Button" type="Button" parent="UI"]
 margin_left = 694.0

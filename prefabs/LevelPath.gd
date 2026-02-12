@@ -50,7 +50,7 @@ func connect_close_nodes():
 			ln.points[1] = Vector2(0,9)
 
 func on_click():
-	if !is_hover: return
+	if Global.mobile and type == TypeEnum.LEVEL and !is_hover: return
 	if type == TypeEnum.LEVEL && state == StateEnum.COMPLETE:
 		LevelManager.set_current_level(name)
 		get_tree().change_scene("res://scenes/SelectBuild.tscn")

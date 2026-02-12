@@ -4,6 +4,7 @@ var gold = 0
 
 func _ready():
 	CardData.TempGoldNode = self
+	$LowGoldLabel.text = Lang.get_string("low_gold").to_upper()
 	set_gold(0)
 
 func set_gold(val):

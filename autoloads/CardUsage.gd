@@ -97,7 +97,7 @@ func use_card_advance(card_node):
 	var moved = mapNode.move_to(unit,unit.map_position+Vector2(1,0))
 	if moved: yield(get_tree().create_timer(.4),"timeout")
 	var enemy = mapNode.unit_try_attack(unit)
-	enemy.have_attack = false
+	if enemy: enemy.have_attack = false
 	yield(get_tree().create_timer(.7),"timeout")
 	emit_signal("end_usage")
 

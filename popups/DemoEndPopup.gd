@@ -11,8 +11,8 @@ func show_popup(win=false):
 	if win: Sounds.play_sound("win1")
 	if win: $lb_title.text = Lang.get_string( "win_game" )
 	else: $lb_title.text = Lang.get_string( "lose_game" )
-	$lbl_desc.text = Lang.get_string( "end_demo_text" )
-	$lbl_desc.visible = win
+	$lb_desc.text = Lang.get_string( "end_demo_text" )
+	$lb_desc.visible = win
 	modulate.a = 0
 	Effects.to_alpha(self,1)
 	visible = true

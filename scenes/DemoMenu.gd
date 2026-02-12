@@ -32,7 +32,8 @@ func localizate():
 func on_click_button(code):
 	Sounds.play_sound("button1")
 	if code=="start":
-		Saves.default_data.level = 1
+		LevelManager.set_current_level("P1")
+		Global.tuto = true
 		get_tree().change_scene("res://scenes/Game.tscn")
 	elif code=="lang":
 		if Saves.savedData.language=="es": Saves.savedData.language = "en"

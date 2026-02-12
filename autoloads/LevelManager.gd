@@ -106,6 +106,7 @@ func create_monsters():
 #	if Global.tuto && day==2: add_enemy(["slime_small"])
 	var day = get_node("/root/Game/DayCounter").day
 	var statments = LEVELS[current_level_data.name+"m"]
+	if Global.demo && day==13: add_enemy(["sp"])
 	for st in statments:
 		print(st," DAY ",day)
 		var cs = st.c.split(".")

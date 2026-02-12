@@ -5,6 +5,9 @@ var LevelEnemies
 
 func _ready():
 	visible = false
+	if Global.mobile:
+		$Sprite/AnimationPlayer.play("TouchIcon")
+		$Sprite.visible = true
 
 func show_level_data(node):
 	if node.state<1: return
