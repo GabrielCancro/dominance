@@ -8,7 +8,8 @@ var default_data = {
 	"levelpath":{},
 	"days":0,
 	"fullscreen": true,
-	"mvol": 100,
+	"sfx_vol": 100,
+	"msc_vol": 80,
 	"version":last_version
 }
 var savedData = {}
@@ -44,8 +45,10 @@ func load_store_data():
 	if savedData.version<last_version: return
 	
 	savedData = loaded_data
-	Sounds.set_vol(savedData.mvol)
-	print("LOAD ",loaded_data)
+	add_lost_keys_by_defaults()
+	Sounds.set_sfx_vol(savedData.sfx_vol)
+	Sounds.set_music_vol(savedData.msc_vol)
+	#print("LOAD ",loaded_data)
 
 func now_date():
 	var now = OS.get_date() 
@@ -56,3 +59,9 @@ func clear_data():
 	save_store_data()
 	get_tree().change_scene("res://scenes/Splash.tscn")
 	#get_tree().quit()
+
+func add_lost_keys_by_defaults():
+	for k in default_data.keys():
+		if !k in savedData:
+			savedData[k] = default_data[k]
+			#print("RESTORES SAVED KEY ",k)

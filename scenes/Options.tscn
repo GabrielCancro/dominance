@@ -21,18 +21,18 @@ extra_spacing_top = 1
 extra_spacing_bottom = 1
 font_data = ExtResource( 3 )
 
-[sub_resource type="DynamicFont" id=3]
-size = 40
-outline_color = Color( 0.231373, 0.196078, 0.196078, 1 )
-extra_spacing_char = 4
-font_data = ExtResource( 5 )
-
 [sub_resource type="DynamicFont" id=4]
 outline_size = 2
 outline_color = Color( 0.141176, 0.14902, 0.219608, 1 )
 extra_spacing_top = 1
 extra_spacing_bottom = 1
 font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 40
+outline_color = Color( 0.231373, 0.196078, 0.196078, 1 )
+extra_spacing_char = 4
+font_data = ExtResource( 5 )
 
 [node name="Options" type="Control"]
 anchor_right = 1.0
@@ -80,12 +80,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -70.0
-margin_top = -111.5
+margin_top = -159.5
 margin_right = 70.0
-margin_bottom = 201.5
+margin_bottom = 215.5
 custom_constants/vseparation = -3
 
-[node name="btn2" type="Button" parent="VBox"]
+[node name="btn_lang" type="Button" parent="VBox"]
 margin_right = 140.0
 margin_bottom = 65.0
 rect_min_size = Vector2( 140, 65 )
@@ -95,14 +95,14 @@ custom_colors/font_color = Color( 0.796078, 0.796078, 0.796078, 1 )
 custom_fonts/font = SubResource( 1 )
 flat = true
 
-[node name="BgButton1" type="TextureRect" parent="VBox/btn2"]
+[node name="BgButton1" type="TextureRect" parent="VBox/btn_lang"]
 modulate = Color( 0.92549, 0.92549, 0.92549, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 1 )
 expand = true
 
-[node name="Label" type="Label" parent="VBox/btn2"]
+[node name="Label" type="Label" parent="VBox/btn_lang"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
@@ -114,7 +114,7 @@ align = 1
 valign = 1
 autowrap = true
 
-[node name="btn3" type="Button" parent="VBox"]
+[node name="btn_fullscreen" type="Button" parent="VBox"]
 margin_top = 62.0
 margin_right = 140.0
 margin_bottom = 127.0
@@ -125,14 +125,14 @@ custom_colors/font_color = Color( 0.796078, 0.796078, 0.796078, 1 )
 custom_fonts/font = SubResource( 1 )
 flat = true
 
-[node name="BgButton1" type="TextureRect" parent="VBox/btn3"]
+[node name="BgButton1" type="TextureRect" parent="VBox/btn_fullscreen"]
 modulate = Color( 0.92549, 0.92549, 0.92549, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 1 )
 expand = true
 
-[node name="Label" type="Label" parent="VBox/btn3"]
+[node name="Label" type="Label" parent="VBox/btn_fullscreen"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
@@ -143,7 +143,7 @@ align = 1
 valign = 1
 autowrap = true
 
-[node name="btn4" type="Button" parent="VBox"]
+[node name="btn_cleardata" type="Button" parent="VBox"]
 margin_top = 124.0
 margin_right = 140.0
 margin_bottom = 189.0
@@ -154,14 +154,14 @@ custom_colors/font_color = Color( 0.796078, 0.796078, 0.796078, 1 )
 custom_fonts/font = SubResource( 1 )
 flat = true
 
-[node name="BgButton1" type="TextureRect" parent="VBox/btn4"]
+[node name="BgButton1" type="TextureRect" parent="VBox/btn_cleardata"]
 modulate = Color( 0.92549, 0.92549, 0.92549, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 1 )
 expand = true
 
-[node name="Label" type="Label" parent="VBox/btn4"]
+[node name="Label" type="Label" parent="VBox/btn_cleardata"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
@@ -172,39 +172,68 @@ align = 1
 valign = 1
 autowrap = true
 
-[node name="btn5" type="Button" parent="VBox"]
-modulate = Color( 1, 1, 1, 0 )
+[node name="vol1" type="Control" parent="VBox"]
 margin_top = 186.0
 margin_right = 140.0
 margin_bottom = 251.0
 rect_min_size = Vector2( 140, 65 )
-focus_mode = 0
-custom_colors/font_color = Color( 0.796078, 0.796078, 0.796078, 1 )
-custom_fonts/font = SubResource( 1 )
-flat = true
 
-[node name="BgButton1" type="TextureRect" parent="VBox/btn5"]
-modulate = Color( 0.92549, 0.92549, 0.92549, 1 )
-anchor_right = 1.0
-anchor_bottom = 1.0
-texture = ExtResource( 1 )
-expand = true
+[node name="HSlider" parent="VBox/vol1" instance=ExtResource( 9 )]
+margin_left = -65.0
+margin_top = -22.5
+margin_right = 65.0
+margin_bottom = 12.5
 
-[node name="Label" type="Label" parent="VBox/btn5"]
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="HLabel" type="Label" parent="VBox/vol1"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -93.5
+margin_top = 3.5
+margin_right = 93.5
+margin_bottom = 30.5
 custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
 custom_constants/line_spacing = -2
-custom_fonts/font = SubResource( 2 )
-text = "Back"
+custom_fonts/font = SubResource( 4 )
+text = "SFX 100%"
 align = 1
 valign = 1
 autowrap = true
 
-[node name="btn6" type="Button" parent="VBox"]
+[node name="vol2" type="Control" parent="VBox"]
 margin_top = 248.0
 margin_right = 140.0
 margin_bottom = 313.0
+rect_min_size = Vector2( 140, 65 )
+
+[node name="HSlider" parent="VBox/vol2" instance=ExtResource( 9 )]
+margin_left = -65.0
+margin_top = -22.5
+margin_right = 65.0
+margin_bottom = 12.5
+
+[node name="HLabel" type="Label" parent="VBox/vol2"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -93.5
+margin_top = 3.5
+margin_right = 93.5
+margin_bottom = 30.5
+custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
+custom_constants/line_spacing = -2
+custom_fonts/font = SubResource( 4 )
+text = "Music 100%"
+align = 1
+valign = 1
+autowrap = true
+
+[node name="btn_back" type="Button" parent="VBox"]
+margin_top = 310.0
+margin_right = 140.0
+margin_bottom = 375.0
 rect_min_size = Vector2( 140, 65 )
 rect_pivot_offset = Vector2( 70, 32.5 )
 focus_mode = 0
@@ -212,14 +241,14 @@ custom_colors/font_color = Color( 0.796078, 0.796078, 0.796078, 1 )
 custom_fonts/font = SubResource( 1 )
 flat = true
 
-[node name="BgButton1" type="TextureRect" parent="VBox/btn6"]
+[node name="BgButton1" type="TextureRect" parent="VBox/btn_back"]
 modulate = Color( 0.92549, 0.92549, 0.92549, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 1 )
 expand = true
 
-[node name="Label" type="Label" parent="VBox/btn6"]
+[node name="Label" type="Label" parent="VBox/btn_back"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 8.0
@@ -234,8 +263,8 @@ autowrap = true
 
 [node name="lbl_title" type="Label" parent="."]
 anchor_right = 1.0
-margin_top = 21.0
-margin_bottom = 81.0
+margin_top = 2.0
+margin_bottom = 62.0
 custom_colors/font_color = Color( 0.658824, 0.658824, 0.658824, 1 )
 custom_constants/line_spacing = -2
 custom_fonts/font = SubResource( 3 )
@@ -246,26 +275,3 @@ autowrap = true
 
 [node name="Transition" parent="." instance=ExtResource( 7 )]
 visible = false
-
-[node name="HSlider" parent="." instance=ExtResource( 9 )]
-margin_left = -65.0
-margin_top = 84.5
-margin_right = 65.0
-margin_bottom = 119.5
-
-[node name="HLabel" type="Label" parent="."]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -93.5
-margin_top = 107.5
-margin_right = 93.5
-margin_bottom = 134.5
-custom_colors/font_color = Color( 0.862745, 0.862745, 0.862745, 1 )
-custom_constants/line_spacing = -2
-custom_fonts/font = SubResource( 4 )
-text = "Volumen 100%"
-align = 1
-valign = 1
-autowrap = true

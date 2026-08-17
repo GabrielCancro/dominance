@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ambient.ogg-90257d37bf72d1cecd0bf4c518d00de0.oggstr"
+
+[deps]
+
+source_file="res://assets/sfx/ambient.ogg"
+dest_files=[ "res://.import/ambient.ogg-90257d37bf72d1cecd0bf4c518d00de0.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

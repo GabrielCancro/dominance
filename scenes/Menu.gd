@@ -22,6 +22,7 @@ func _ready():
 			if l.rfind("P")!=-1 && Saves.savedData.levelPath[l]>1: winlevels += 1
 	$InvasionUIButton/Label.text = str(winlevels)+"/"+str(LevelManager.LEVELS.keys().size()/2)
 	first_play_effects()
+	Sounds.play_music("ambient")
 
 func first_play_effects():
 	if !Global.main_menu_never_showed: return

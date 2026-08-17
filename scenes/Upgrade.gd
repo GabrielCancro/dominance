@@ -10,6 +10,7 @@ func _ready():
 	$lbl_title.text = Lang.get_string("upgrades")
 	$btn_menu/Label.text = Lang.get_string("back_to_main")
 	update_ui()
+	Sounds.play_music("ambient",.5)
 
 func update_ui():
 	$lbl_days.text = str(Saves.savedData.days)

@@ -1,0 +1,6 @@
+OK- poner opciones durante el gameplay y que se pueda bajar el volumen
+- arreglar texto en ingles del tesoro y el rayo
+- se laguea con la lluvia
+- se crasheo al hacer alt+tab mucahs veces
+- explicar que hacen las cartas que dan los upgrades en la eleccion de upgrades
+- Bug al usar upgrades que reducen costos y en otras partidas no se elijen (los costos quedan reducidos igual)

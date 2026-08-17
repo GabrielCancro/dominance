@@ -8,6 +8,7 @@ func _ready():
 	$UI/lbl_title.text = Lang.get_string("select_level")
 	Effects.connect("add_sunpoints_effect_end",self,"add_sunpoints",[1])
 	Effects.simple_hover_fx($UI/btn_menu)
+	Sounds.play_music("ambient",.5)
 	add_sunpoints()
 	load_levelPath()
 

@@ -21,6 +21,7 @@ func _ready():
 	Effects.add_mouse_focuser($EndTurn,$EndTurn/BorderColor)
 	$RegionBottom/DiscardSlot/Label.text = Lang.get_string("discards_slot")
 	start_game()
+	Sounds.play_music("music01")
 	#skip tuto button
 	if LevelManager.current_level_data.name=="P1" and !Global.demo:
 		$btn_skip_tuto.visible = true

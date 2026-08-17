@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=2]
+[gd_scene load_steps=44 format=2]
 
 [ext_resource path="res://prefabs/Stash.tscn" type="PackedScene" id=1]
 [ext_resource path="res://prefabs/Map.tscn" type="PackedScene" id=2]
@@ -27,7 +27,6 @@
 [ext_resource path="res://assets/ui/ui_help.png" type="Texture" id=25]
 [ext_resource path="res://assets/ui/ui_quit.png" type="Texture" id=26]
 [ext_resource path="res://assets/ui/ui_quitH.png" type="Texture" id=27]
-[ext_resource path="res://assets/sfx/music01.ogg" type="AudioStream" id=28]
 [ext_resource path="res://popups/DemoEndPopup.tscn" type="PackedScene" id=29]
 [ext_resource path="res://assets/font/Anton-Regular.ttf" type="DynamicFontData" id=30]
 [ext_resource path="res://assets/ui/ui_helpH.png" type="Texture" id=31]
@@ -609,11 +608,6 @@ visible = false
 
 [node name="Transition" parent="." instance=ExtResource( 19 )]
 visible = false
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 28 )
-volume_db = 1.5
-autoplay = true
 
 [node name="DebugMenu" type="Control" parent="."]
 anchor_right = 1.0
