@@ -95,7 +95,7 @@ func use_card_advance(card_node):
 	yield(get_tree().create_timer(.7),"timeout")
 	var moved = mapNode.move_to(unit,unit.map_position+Vector2(1,0))
 	if moved: yield(get_tree().create_timer(.4),"timeout")
-	var enemy = mapNode.unit_try_attack(unit)
+	var enemy = mapNode.try_attack_unit(unit)
 	if enemy: enemy.have_attack = false
 	yield(get_tree().create_timer(.7),"timeout")
 	emit_signal("end_usage")
@@ -250,4 +250,23 @@ func use_card_train_arc(card_node):
 	var new_unit = get_node("/root/Game/Map").add_unit("archer",pos.x,pos.y)
 	Effects.shine(new_unit)
 	yield(get_tree().create_timer(.6),"timeout")
+	emit_signal("end_usage")
+
+func condition_card_rear(card_node):
+	return (get_node("/root/Game/Map").get_units_amount_team(1)>0)
+
+func use_card_rear(card_node):
+	var SelectUnitPanel = get_node("/root/Game/SelectUnitPanel")
+	var mapNode = get_node("/root/Game/Map")
+	SelectUnitPanel.show_ui([])
+	var unit = yield(SelectUnitPanel,"selected_unit")
+	var u = mapNode.check_unit_pos(unit.map_position+Vector2(-1,0))
+	if u!=null: mapNode.move_to(u,u.map_position+Vector2(+1,0), true)
+	var moved = mapNode.move_to(unit,unit.map_position+Vector2(-1,0), true)
+	if moved: yield(get_tree().create_timer(.4),"timeout")
+	Effects.shine(unit)
+	Sounds.play_sound("healt1")
+	yield(get_tree().create_timer(.3),"timeout")
+	unit.add_hp(1)
+	yield(get_tree().create_timer(.7),"timeout")
 	emit_signal("end_usage")

@@ -20,11 +20,12 @@ var Cards = [
 	{"code":"thundre", "ico":null, "cost":3, "burn":true},
 	{"code":"chest", "ico":null, "cost":0, "burn":true},
 	{"code":"heal", "ico":null, "cost":2, "burn":true},
-	{"code":"explode", "ico":null, "cost":3, "burn":true},
+	{"code":"explode", "ico":null, "cost":3, "burn":true, "destroy_on_use":true},
 	{"code":"train", "ico":null, "cost":2, "burn":true},
-	{"code":"torment", "ico":null, "cost":3, "burn":true},
+	{"code":"torment", "ico":null, "cost":3, "burn":true, "destroy_on_use":true},
 	{"code":"cobweb", "ico":null, "cost":2, "burn":false, "destroy_on_use":true},
 	{"code":"train_arc", "ico":null, "cost":2, "burn":true},
+	{"code":"rear", "ico":null, "cost":1, "burn":true},
 ]
 
 signal use_card(code)
@@ -102,6 +103,7 @@ func use_card(card_node):
 				Effects.move_to(card_node,card_node.rect_global_position+Vector2(0,-40))
 				Sounds.play_sound("card2")
 				yield(get_tree().create_timer(.2),"timeout")
+				TempGoldNode.set_gold(0)
 				CardUsage.call("use_card_"+code,card_node)
 				yield(CardUsage,"end_usage")
 				yield(get_tree().create_timer(.2),"timeout")
@@ -152,12 +154,17 @@ func pay_card(current_card_node):
 			if c_node==current_card_node: continue
 			if c_node.data.get("burn",false)==false: continue
 			need_cards -= 1
-			if c_node.data.code=="gold2": need_cards -= 1
+			if c_node.data.code=="gold2": 
+				need_cards -= 1
+				TempGoldNode.add_gold(1)
 			burn_card(c_node)
-			yield(get_tree().create_timer(.3),"timeout")
+			TempGoldNode.add_gold(1)
+			yield(get_tree().create_timer(.5),"timeout")
 			if need_cards<=0: break
-	if need_cards>0: 
-		StashNode.add_stash_gold(-need_cards)
+	for i in range(need_cards): 
+		StashNode.add_stash_gold(-1)
+		TempGoldNode.add_gold(1)
+		yield(get_tree().create_timer(.5),"timeout")
 	yield(get_tree().create_timer(.1),"timeout")
 	emit_signal("end_burn_to_pay")
 
@@ -178,7 +185,6 @@ func burn_card(card_node):
 			DiscardNode.add_card(card_node.data.code)
 			emit_signal("burn_card")
 			yield(get_tree().create_timer(.2),"timeout")
-			#TempGoldNode.add_gold(1)
 			break
 	Global.set_stop_mouse(false)
 

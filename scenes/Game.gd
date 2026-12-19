@@ -71,9 +71,19 @@ func start_new_turn():
 	var tdl = LevelManager.shot_prob_thunders()
 	if tdl>0: yield(get_tree().create_timer(tdl),"timeout")
 	yield(get_tree().create_timer(.5),"timeout")
-	if(LevelManager.current_upgrades.find("upg_gold_three_days")!=-1 && $DayCounter.day%3==0 && !lastDayEnded):
+	
+	if(LevelManager.current_upgrades.find("upg_gold_three_days")!=-1 && ($DayCounter.day_counter)%3==0):
+		
 		$RegionBottom/Stash.add_stash_gold(1)
 		yield(get_tree().create_timer(.5),"timeout")
+	
+	if(LevelManager.current_upgrades.find("upg_magics")!=-1 && ($DayCounter.day_counter)%4==0):
+		var card_code = ["torment","explode"]
+		card_code.shuffle()
+		get_node("/root/Game/RegionBottom/Deck").add_card(card_code[0],true)
+		Effects.add_card_to_deck_fx(card_code[0])
+		yield(get_tree().create_timer(.5),"timeout")
+	
 	lastDayEnded = ($DayCounter.day==$DayCounter.max_days)
 	#if LevelManager.check_rain(): yield(get_tree().create_timer(1),"timeout")
 	#if LevelManager.check_fog(): yield(get_tree().create_timer(1),"timeout")

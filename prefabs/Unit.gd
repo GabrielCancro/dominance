@@ -60,5 +60,5 @@ func update_hp(show=false):
 
 func add_hp(val):
 	data.hp += val
-	if data.hp>data.hpm: data.hpm = data.hp
+	if data.hp>data.hpm: data.hp = data.hpm
 	update_hp(true)

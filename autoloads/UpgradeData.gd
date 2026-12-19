@@ -11,7 +11,7 @@ var UPGRADES = {
 	"upg_thundre_gold":{"cost":15},
 	"upg_soldier_gold":{"cost":15},
 	"upg_market_gold":{"cost":15},
-	"upg_magics":{"cost":5},
+	"upg_magics":{"cost":15},
 	"upg_train":{"cost":15},
 	"upg_train_arc":{"cost":15},
 	"upg_chest":{"cost":10},
@@ -76,8 +76,7 @@ func apply_upg_soldier_gold():
 	CardData.get_card_data("soldier").cost = 2
 
 func apply_upg_magics():
-	get_node("/root/Game/Market").market_cards.append("torment")
-	get_node("/root/Game/Market").market_cards.append("explode")
+	return
 
 func apply_upg_train():
 	get_node("/root/Game/RegionBottom/Deck").add_card("train",true)

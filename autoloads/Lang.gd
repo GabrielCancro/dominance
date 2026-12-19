@@ -123,6 +123,10 @@ var Texts = {
 	"card_train_arc_desc":{
 		"es":"Mejora una de tus milicias convitiendola en un arquero",
 		"en":"Upgrade one of your militias by turning it into an archer"},
+	"card_rear_name":{"es":"Retaguardia","en":"Rear"},
+	"card_rear_desc":{
+		"es":"Mueve una unidad hacia atrás incluso si hay alguien, luego sana 1 de vida",
+		"en":"Move one unit backward, even if someone is there, then restore 1 health"},
 	
 	"upg_stash":{
 		"es":"Empiezas la partida con cinco monedas en tu alijo",
@@ -149,8 +153,8 @@ var Texts = {
 		"es":"La carta de Soldado cuesta una moneda menos",
 		"en":"The Soldier card costs one coin less"},
 	"upg_magics":{
-		"es":"Agrega las cartas Tormenta y Explotar al Mercado",
-		"en":"Adds Storm and Explode cards to the Market"},
+		"es":"Cada cuatro turnos recibes una carta de Explosión o de Tormenta en tu mazo",
+		"en":"Every four turns, you receive an Explosion or Storm card in your deck"},
 	"upg_train":{
 		"es":"Agrega la carta Entrenar a tu mazo, esta carta te permite convertir milicias en soldados mas resistentes",
 		"en":"Add the Train card to your deck, this card allows you to convert militias into more resistant soldiers"},

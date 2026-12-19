@@ -9,3 +9,8 @@ func _ready():
 	$Tween.start()
 	yield($Tween,"tween_all_completed")
 	queue_free()
+
+func set_card_data(code):
+	var data = CardData.get_card_data(code)
+	$Title.text = Lang.get_card_name(code)
+	texture = data.ico

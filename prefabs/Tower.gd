@@ -1,7 +1,7 @@
 extends Control
 
-var hp = 4
-var hpm = 4
+var hp = 6
+var hpm = 6
 
 func _ready():
 	UnitManager.TowerNode = self
@@ -20,5 +20,9 @@ func damage():
 	Effects.colorization(self,Color(1,.2,.2,1))
 	$hp.text = str(hp)+"/"+str(hpm)
 	if hp<=0: 
+		yield(get_tree().create_timer(.5),"timeout")
+		Effects.shake(self,1,.4)
+		yield(get_tree().create_timer(.5),"timeout")
+		Effects.shake(self,1,.4)
 		yield(get_tree().create_timer(.5),"timeout")
 		Effects.disappear(self)

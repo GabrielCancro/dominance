@@ -338,7 +338,7 @@ position = Vector2( 207, -73 )
 position = Vector2( 275, -10 )
 
 [node name="S1" parent="LevelPath" instance=ExtResource( 12 )]
-position = Vector2( -237, -63 )
+position = Vector2( -240, -66 )
 type = 1
 
 [node name="S2" parent="LevelPath" instance=ExtResource( 12 )]

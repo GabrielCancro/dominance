@@ -138,3 +138,8 @@ func card_explode_fx(gpos):
 	get_tree().current_scene.add_child(effect)
 	effect.global_position = gpos
 	effect.explode(Vector2(100, 140), Color.white)
+
+func add_card_to_deck_fx(code):
+	var node = load("res://prefabs/effects/fx_card_fade.tscn").instance()
+	node.set_card_data(code)
+	get_node("/root/Game/RegionBottom").add_child(node)

@@ -73,7 +73,7 @@ func move_to(unit,pos,forced=false):
 		return true
 	return false
 
-func unit_try_attack(unit):
+func try_attack_unit(unit):
 	if !unit.have_attack: return false
 	var obj = get_unit_around(unit)
 	if obj: 
@@ -181,22 +181,20 @@ func move_enemies():
 		if u.data.team!=2: continue
 		var just_attack = false
 		#ATACAR TORRE
-		if u.map_position.x<=1:
-			attack_tower(u)
+		if try_attack_tower(u):
+			if $Tower.hp<=0: return
 			yield(get_tree().create_timer(.6),"timeout")
-			if $Tower.hp<=0:
-				yield(get_tree().create_timer(1),"timeout")
-				if Global.demo: get_node("../DemoEndPopup").show_popup(false)
-				else: get_node("../EndPopup").show_popup(false)
-				return
-		elif( unit_try_attack(u) ):
+		elif try_attack_unit(u):
 			yield(get_tree().create_timer(1.2),"timeout")
 		else:
 			for i in range(u.data.spd):
 				var is_moving = move_to(u,u.map_position+Vector2(-1,0))
 				if is_moving: yield(get_tree().create_timer(.4),"timeout")
 			yield(get_tree().create_timer(.3),"timeout")
-			if unit_try_attack(u): 
+			if try_attack_tower(u):
+				if $Tower.hp<=0: return
+				yield(get_tree().create_timer(.6),"timeout")
+			elif try_attack_unit(u):
 				yield(get_tree().create_timer(1.2),"timeout")
 	yield(get_tree().create_timer(.3),"timeout")
 	move_allies()
@@ -206,15 +204,21 @@ func move_allies():
 		if !is_instance_valid(u): continue
 		if u.is_dead: continue
 		if u.data.team!=1: continue
-		if( unit_try_attack(u) ):
+		if( try_attack_unit(u) ):
 			yield(get_tree().create_timer(1.2),"timeout")
 	emit_signal("end_all_moves")
 
-func attack_tower(unit):
+func try_attack_tower(unit):
+	if unit.map_position.x>1: return false
 	var dest = unit.rect_global_position+($Tower.rect_global_position-unit.rect_global_position)/2
 	Effects.move_to_yoyo(unit,dest)
 	$Tower.damage()
 	unit.have_attack = false
+	if $Tower.hp<=0:
+		yield(get_tree().create_timer(1),"timeout")
+		if Global.demo: get_node("../DemoEndPopup").show_popup(false)
+		else: get_node("../EndPopup").show_popup(false)
+	return true
 
 func get_units_amount_team(_team):
 	var count = 0
