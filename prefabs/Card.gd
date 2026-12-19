@@ -14,6 +14,7 @@ func _ready():
 	$BurnColor.visible = false
 	$BorderColor.visible = false
 	set_warning()
+	set_burn_frame(false)
 
 func set_data(_code):
 	data = CardData.get_card_data(_code)
@@ -29,17 +30,19 @@ func set_data(_code):
 	$CostGold.visible = (data.cost>0)
 	$CostGold/Cost.text = str(data.cost)
 	
-	$BurnArea.visible = data.burn
-	$BurnIco.visible = data.burn
-	$BurnIco2.visible = data.burn
+	$BurnArea.visible = false #data.burn
+	$BurnIco.visible = false #data.burn
+	$BurnIco2.visible = false #data.burn
 
 func on_mouse_enter():
 	CardData.show_card_description(self)
 	$BorderColor.visible = true
+	CardData.check_can_pay(self)
 
 func on_mouse_exit():
 	CardData.hide_card_description(self)
 	$BorderColor.visible = false
+	CardData.reset_all_burn_frames()
 
 func on_mouse_burn_enter():
 	if !is_usable: return
@@ -85,3 +88,15 @@ func animate_burn():
 	$BurnIco2.visible = false
 	$Warning.visible = false
 	Effects.to_alpha(self,0)
+
+func destroy_fx():
+	#Effects.card_explode_fx(rect_global_position)
+	$BrokenFx.visible = true
+	$BrokenFx.modulate.a = 0
+	Effects.to_alpha($BrokenFx,1)
+	rect_pivot_offset = rect_size/2
+	#rect_rotation = 30
+	Sounds.play_sound("card_broken")
+
+func set_burn_frame(val):
+	$BurnFrame.visible = val

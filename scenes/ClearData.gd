@@ -3,7 +3,6 @@ extends Control
 var current_selected
 
 func _ready():
-	randomize()
 	Effects.simple_hover_fx($btn_yes)
 	Effects.simple_hover_fx($btn_no)
 	$btn_yes.connect("button_down",self,"on_yes")

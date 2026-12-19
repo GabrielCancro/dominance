@@ -39,15 +39,15 @@ func condition_card_militia(card_node):
 func use_card_militia(card_node):
 	use_card_soldier(card_node)
 
-func use_card_gold1(card_node):
-	get_node("/root/Game/RegionBottom/TempGold").add_gold(1)
-	yield(get_tree().create_timer(.1),"timeout")
-	emit_signal("end_usage")
-
-func use_card_gold2(card_node):
-	get_node("/root/Game/RegionBottom/TempGold").add_gold(2)
-	yield(get_tree().create_timer(.1),"timeout")
-	emit_signal("end_usage")
+#func use_card_gold1(card_node):
+#	get_node("/root/Game/RegionBottom/TempGold").add_gold(1)
+#	yield(get_tree().create_timer(.1),"timeout")
+#	emit_signal("end_usage")
+#
+#func use_card_gold2(card_node):
+#	get_node("/root/Game/RegionBottom/TempGold").add_gold(2)
+#	yield(get_tree().create_timer(.1),"timeout")
+#	emit_signal("end_usage")
 
 func use_card_market(card_node):
 	get_node("/root/Game/Market").show_market()
@@ -61,7 +61,6 @@ func use_card_teasure(card_node):
 
 func use_card_wind(card_node):
 	yield(get_tree().create_timer(.4),"timeout")
-	randomize()
 	for u in get_node("/root/Game/Map/Units").get_children():
 		if u.data.team==1: continue
 		if u.map_position.x>=LevelManager.current_level_data.grid_size: continue

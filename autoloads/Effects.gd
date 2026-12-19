@@ -50,7 +50,6 @@ func on_mouse_focuser(border_node,val):
 
 func shake(node,power=2,time=.5):
 	var ini_pos = node.rect_position
-	randomize()
 	while time>0:
 		if !is_instance_valid(node): return
 		node.rect_position = ini_pos + Vector2(rand_range(-power,power),rand_range(-power/2,power/2))
@@ -121,6 +120,21 @@ func add_sunpoints(amount,pos):
 func spawn_arrow(nodeA,nodeB):
 	var n = load("res://prefabs/effects/fx_arrow.tscn").instance()
 	get_node("/root").add_child(n)
+	Sounds.play_sound("arrow")
 	if "data" in nodeA && nodeA.data.name == "slime_big": 
 		n.get_node("Sprite").texture = load("res://assets/fx/slimeball.png")
 	n.set_from_to(nodeA,nodeB)
+
+func float_damage_fx(dam,pos):
+	var n = load("res://prefabs/FloatTextFx.tscn").instance()
+	n.set_damage(dam)
+	n.rect_global_position = pos + Vector2(32,-15)
+	get_node("/root").add_child(n)
+	tween = Tween.new()
+	add_child(tween)
+
+func card_explode_fx(gpos):
+	var effect = preload("res://prefabs/effects/CardExplosionFx.tscn").instance()
+	get_tree().current_scene.add_child(effect)
+	effect.global_position = gpos
+	effect.explode(Vector2(100, 140), Color.white)

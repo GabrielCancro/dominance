@@ -7,11 +7,11 @@ var UPGRADES = {
 	"upg_house":{"cost":10},
 	"upg_heal":{"cost":10},
 	"upg_militia_gold":{"cost":15},
-	"upg_gold_five_days":{"cost":10},
+	"upg_gold_three_days":{"cost":10},
 	"upg_thundre_gold":{"cost":15},
 	"upg_soldier_gold":{"cost":15},
 	"upg_market_gold":{"cost":15},
-	"upg_magics":{"cost":15},
+	"upg_magics":{"cost":5},
 	"upg_train":{"cost":15},
 	"upg_train_arc":{"cost":15},
 	"upg_chest":{"cost":10},
@@ -55,7 +55,7 @@ func apply_upg_stash():
 	get_node("/root/Game/RegionBottom/Stash").add_stash_gold(5)
 
 func apply_upg_thundre_gold():
-	CardData.get_card_data("thundre").cost = 3
+	CardData.get_card_data("thundre").cost = 2
 
 func apply_upg_house():
 	get_node("/root/Game/Houses").add_house()
@@ -64,16 +64,16 @@ func apply_upg_heal():
 	get_node("/root/Game/RegionBottom/Deck").add_card("heal",true)
 
 func apply_upg_militia_gold():
-	CardData.get_card_data("militia").cost = 3
+	CardData.get_card_data("militia").cost = 1
 
-func apply_upg_gold_five_days():
+func apply_upg_gold_three_days():
 	pass
 
 func apply_upg_market_gold():
-	CardData.get_card_data("market").cost = 3
+	CardData.get_card_data("market").cost = 2
 
 func apply_upg_soldier_gold():
-	CardData.get_card_data("soldier").cost = 4
+	CardData.get_card_data("soldier").cost = 2
 
 func apply_upg_magics():
 	get_node("/root/Game/Market").market_cards.append("torment")

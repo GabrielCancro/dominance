@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://assets/font/Anton-Regular.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://assets/card_m.png" type="Texture" id=2]
@@ -6,6 +6,13 @@
 
 [sub_resource type="DynamicFont" id=1]
 size = 18
+outline_size = 2
+outline_color = Color( 0.176471, 0.184314, 0.254902, 1 )
+extra_spacing_bottom = -5
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 15
 outline_size = 2
 outline_color = Color( 0.176471, 0.184314, 0.254902, 1 )
 extra_spacing_bottom = -5
@@ -41,4 +48,28 @@ custom_fonts/font = SubResource( 1 )
 text = "20"
 align = 1
 valign = 1
+autowrap = true
+
+[node name="Label2" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = 16.0
+margin_top = -140.0
+margin_right = 107.0
+margin_bottom = 3.0
+custom_colors/font_color = Color( 0.568627, 0.568627, 0.568627, 1 )
+custom_constants/line_spacing = -4
+custom_fonts/font = SubResource( 2 )
+text = "card1
+card2
+card3
+card4
+card5
+card6
+card7
+card8
+card9"
+valign = 2
 autowrap = true

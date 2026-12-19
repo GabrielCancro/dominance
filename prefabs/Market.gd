@@ -5,10 +5,10 @@ var market_cards = [
 	"soldier","soldier",
 	"thundre","thundre",
 	"advance","advance",
+	"house",
 ]
 
 func _ready():
-	randomize()
 	visible = false
 	$Title.text = Lang.get_string("market")
 	get_node("HBox/Card1/CardArea").connect("button_down",self,"on_click_card",[$HBox/Card1])
@@ -20,21 +20,24 @@ func show_market():
 	$HBox/Card1.visible = false
 	$HBox/Card2.visible = false
 	$HBox/Card3.visible = false
-	market_cards.shuffle()
+	var _cards = []
+	for c in market_cards:
+		if !c in _cards: _cards.append(c)
+	_cards.shuffle()
 	print("MaRKeT ",market_cards)
-	if market_cards.size()>0:
+	if _cards.size()>0:
 		$HBox/Card1.visible = true
-		$HBox/Card1.set_data( market_cards[0] )
+		$HBox/Card1.set_data( _cards[0] )
 		$HBox/Card1.set_usable_card(false)
 		$HBox/Card1.set_enable_card(true)
-	if market_cards.size()>1:
+	if _cards.size()>1:
 		$HBox/Card2.visible = true
-		$HBox/Card2.set_data( market_cards[1] )
+		$HBox/Card2.set_data( _cards[1] )
 		$HBox/Card2.set_usable_card(false)
 		$HBox/Card2.set_enable_card(true)
-	if market_cards.size()>2:
+	if _cards.size()>2:
 		$HBox/Card3.visible = true
-		$HBox/Card3.set_data( market_cards[2] )
+		$HBox/Card3.set_data( _cards[2] )
 		$HBox/Card3.set_usable_card(false)
 		$HBox/Card3.set_enable_card(true)
 	visible = true

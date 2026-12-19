@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/arrow.ogg-4f1a3e1ca3e086787ce8b51ecaa156ce.oggstr"
+
+[deps]
+
+source_file="res://assets/fx/arrow.ogg"
+dest_files=[ "res://.import/arrow.ogg-4f1a3e1ca3e086787ce8b51ecaa156ce.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

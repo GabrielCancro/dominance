@@ -27,6 +27,9 @@ func get_all_cards():
 func update_ui():
 	$Label.text = str( cards.size() )
 	visible = !cards.empty()
+	$Label2.text = ""
+	for c in cards:
+		$Label2.text += c+"\n"
 
 func on_click():
 	print("DISCARD ",cards)

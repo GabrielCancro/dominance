@@ -2,12 +2,13 @@ extends Control
 
 var grid_size
 var team_unit_to_select
+var archer_fails = 0
 signal end_all_moves
 signal unit_clicked(unit)
 signal unit_created
 
 func _ready():
-	randomize()
+	archer_fails = 0
 	grid_size = LevelManager.current_level_data.grid_size
 	$Grid.columns = grid_size
 	for c in $Grid.get_children(): c.visible = (c.get_index()<grid_size*3)	
@@ -87,28 +88,33 @@ func unit_try_attack(unit):
 	return null
 
 func swap_attacks(ua,ub):
+	Global.in_swap_attack = true
 	var mov = (ub.rect_global_position-ua.rect_global_position)/2
 	if(ua.have_attack):
 		ua.have_attack = false
 		Effects.move_to_yoyo(ua,ua.rect_global_position+mov)
-		ub.damage(ua.data.atk,false)
+		ub.damage(ua.data.atk, ua.data.get("plus_atk",1))
 		yield(get_tree().create_timer(.6),"timeout")
 	if(ub.have_attack):
 		ub.have_attack = false
 		Effects.move_to_yoyo(ub,ub.rect_global_position-mov)
-		ua.damage(ub.data.atk,false)
+		ua.damage(ub.data.atk, ub.data.get("plus_atk",1))
 		yield(get_tree().create_timer(.8),"timeout")
-	ub.check_dead()
-	ua.check_dead()
+	Global.in_swap_attack = false
 
 func range_attack(ua,ub):
 	print("RNGED ATTACK")
 	Effects.spawn_arrow(ua,ub)
 	yield(get_tree().create_timer(.2),"timeout")
-	if randf()<.5: 
+	var perc = .5
+	if ua.data.team==1: perc += .15*archer_fails
+	if randf()<perc: 
 		yield(get_tree().create_timer(.3),"timeout")
-		ub.damage(ua.data.atk,true)
+		ub.damage(ua.data.atk, ua.data.get("plus_atk",1))
+		if ua.data.team==1: archer_fails = 0
 	else: 
+		if ua.data.team==1: archer_fails += 1
+		yield(get_tree().create_timer(.15),"timeout")
 		Effects.move_to_yoyo(ub,ub.rect_global_position+Vector2(20,-10))
 
 func unit_push(unit):
@@ -207,7 +213,7 @@ func move_allies():
 func attack_tower(unit):
 	var dest = unit.rect_global_position+($Tower.rect_global_position-unit.rect_global_position)/2
 	Effects.move_to_yoyo(unit,dest)
-	$Tower.damage(unit.data.atk)
+	$Tower.damage()
 	unit.have_attack = false
 
 func get_units_amount_team(_team):

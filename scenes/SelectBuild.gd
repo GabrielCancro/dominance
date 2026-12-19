@@ -4,7 +4,6 @@ var current_selected
 var points
 
 func _ready():
-	randomize()
 	points = Saves.savedData.days
 	Effects.simple_hover_fx($btn_menu)
 	Effects.simple_hover_fx($btn_start)

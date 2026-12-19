@@ -4,6 +4,7 @@ var sfx
 var skipped = false
 
 func _ready():
+	randomize()
 	set_autoloads()
 	Effects.initialize_effects()
 	get_tree().set_screen_stretch(1,1,Vector2(800,450))

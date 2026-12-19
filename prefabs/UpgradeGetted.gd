@@ -9,6 +9,9 @@ func _ready():
 
 func show():
 	var code = UpgradeData.get_one_non_obtained_upgrade()
+	if Saves.savedData.upgrades_unlocked.size()>4 && !"upg_train_arc" in Saves.savedData.upgrades_unlocked:
+		print("@@@ FORCED ARCHERS UPGRADE UNLOCKED!!!!")
+		code = "upg_train_arc"
 	var data = UpgradeData.get_upg_data(code)
 	if !code in Saves.savedData.upgrades_unlocked:
 		Saves.savedData.upgrades_unlocked.append(code)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=2]
+[gd_scene load_steps=45 format=2]
 
 [ext_resource path="res://prefabs/Stash.tscn" type="PackedScene" id=1]
 [ext_resource path="res://prefabs/Map.tscn" type="PackedScene" id=2]
@@ -27,6 +27,7 @@
 [ext_resource path="res://assets/ui/ui_help.png" type="Texture" id=25]
 [ext_resource path="res://assets/ui/ui_quit.png" type="Texture" id=26]
 [ext_resource path="res://assets/ui/ui_quitH.png" type="Texture" id=27]
+[ext_resource path="res://assets/money_m.png" type="Texture" id=28]
 [ext_resource path="res://popups/DemoEndPopup.tscn" type="PackedScene" id=29]
 [ext_resource path="res://assets/font/Anton-Regular.ttf" type="DynamicFontData" id=30]
 [ext_resource path="res://assets/ui/ui_helpH.png" type="Texture" id=31]
@@ -242,6 +243,28 @@ rect_min_size = Vector2( 80, 112 )
 texture = ExtResource( 10 )
 expand = true
 stretch_mode = 5
+
+[node name="GoldIco" type="TextureRect" parent="RegionBottom"]
+visible = false
+margin_left = 305.0
+margin_top = 133.0
+margin_right = 330.0
+margin_bottom = 158.0
+rect_min_size = Vector2( 15, 15 )
+texture = ExtResource( 28 )
+expand = true
+stretch_mode = 6
+
+[node name="GoldIco2" type="TextureRect" parent="RegionBottom"]
+visible = false
+margin_left = 469.0
+margin_top = 133.0
+margin_right = 494.0
+margin_bottom = 158.0
+rect_min_size = Vector2( 15, 15 )
+texture = ExtResource( 28 )
+expand = true
+stretch_mode = 6
 
 [node name="Deck" parent="RegionBottom" instance=ExtResource( 8 )]
 anchor_left = 0.5
@@ -610,6 +633,7 @@ visible = false
 visible = false
 
 [node name="DebugMenu" type="Control" parent="."]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2

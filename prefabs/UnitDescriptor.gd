@@ -8,7 +8,7 @@ func _ready():
 
 func set_target(unit_node):
 	unit_target = unit_node
-	$atk.text = str(unit_node.data.atk)
+	$atk.text = str(unit_node.data.atk)+"-"+str(unit_node.data.atk+unit_node.data.get("plus_atk",1))
 	$hp.text = str(unit_node.data.hp)+"/"+str(unit_node.data.hpm)
 	rect_global_position = unit_node.rect_global_position
 	rect_global_position.x -= rect_size.x/2

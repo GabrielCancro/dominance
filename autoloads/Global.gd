@@ -1,6 +1,7 @@
 extends Node
 
 var StopMouseNode
+var in_swap_attack = false
 var amount = 0
 var main_menu_never_showed = true
 var demo = false

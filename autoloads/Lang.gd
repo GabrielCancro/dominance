@@ -53,6 +53,7 @@ var Texts = {
 	"rain":{"es":"lluvia","en":"rain"},
 	"fog":{"es":"niebla","en":"fog"},
 	"low_gold":{"es":"FALTA ORO","en":"LOW GOLD"},
+	"destroy_on_use":{"es":"SE DESTRUYE AL USARLA","en":"IT IS DESTROYED UPON USE"},
 	
 	"card_soldier_name":{"es":"Soldado","en":"Soldier"},
 	"card_soldier_desc":{"es":
@@ -68,16 +69,16 @@ var Texts = {
 		"en":"You gain a gold coin to use this turn"},
 	"card_gold2_name":{"es":"Oro","en":"Gold"},
 	"card_gold2_desc":{
-		"es":"Ganas dos monedas de oro para usar en este turno",
-		"en":"You gain two gold coins to use this turn"},
+		"es":"Vale como dos monedas al momento de pagar otras cartas",
+		"en":"It counts as two coins when paying for other cards"},
 	"card_market_name":{"es":"Mercado","en":"Market"},
 	"card_market_desc":{
 		"es":"Elige una entre tres cartas nuevas y agregala a tu descarte",
 		"en":"Choose one of three new cards and add it to your discard"},
 	"card_wind_name":{"es":"Viento","en":"Wind"},
 	"card_wind_desc":{
-		"es":"50 porciento de impulsar a cada enemigo un o dos casillero hacia atras",
-		"en":"50 percent to push each enemy back one or two squares"},
+		"es":"50% de impulsar a cada enemigo uno o dos casilleros hacia atras",
+		"en":"50% to push each enemy back one or two squares"},
 	"card_teasure_name":{"es":"Tesoro","en":"Teasure"},
 	"card_teasure_desc":{"es":
 		"Guarda dos monedas en tu alijo. Puedes usarlas en cualquier turno",
@@ -92,8 +93,8 @@ var Texts = {
 		"en":"You choose an allied unit to advance one square, if it is close to an enemy it attacks it"},
 	"card_thundre_name":{"es":"Trueno","en":"Thundre"},
 	"card_thundre_desc":{
-		"es":"Un rayo de tormenta cae y golpea una unidad enemiga sin posibilidad de fallo",
-		"en":"A storm bolt strikes and hits an enemy unit with no chance of miss"},
+		"es":"Un rayo golpea una unidad enemiga sin fallar, a mayor vida mayor daño",
+		"en":"A storm bolt strikes an enemy without fail, more health means more damage"},
 	"card_chest_name":{"es":"Cofre","en":"Chest"},
 	"card_chest_desc":{"es":
 		"Descarta TODA tu mano y obtienes por cada carta excepto esta, una moneda para tu alijo",
@@ -138,9 +139,9 @@ var Texts = {
 	"upg_militia_gold":{
 		"es":"La carta Milicia cuestan una moneda menos",
 		"en":"The Militia card costs one coin less"},
-	"upg_gold_five_days":{
-		"es":"Obtienes una moneda directo a tu alijo cada cinco dias",
-		"en":"You get a coin directly to your stash every five days"},
+	"upg_gold_three_days":{
+		"es":"Obtienes una moneda directo a tu alijo cada tres dias",
+		"en":"You get a coin directly to your stash every three days"},
 	"upg_market_gold":{
 		"es":"La carta de Mercado cuesta una moneda menos",
 		"en":"The Market card costs one coin less"},

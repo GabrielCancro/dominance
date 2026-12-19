@@ -17,14 +17,14 @@ func start_magic(unit):
 	Effects.to_alpha(self,0)
 	Effects.to_scale(self,1.2)
 	yield(get_tree().create_timer(.3),"timeout")
-	unit.damage(2)
+	unit.damage(4)
 	yield(get_tree().create_timer(.2),"timeout")
 
 	for x in range(3):
 		for y in range(3):
 			if x==1 && y==1: continue
 			var u = get_node("/root/Game/Map").check_unit_pos(unit.map_position+Vector2(x-1,y-1))
-			if u: u.damage(1)
+			if u: u.damage(2)
 
 	yield(get_tree().create_timer(.4),"timeout")
 	emit_signal("end_magic")

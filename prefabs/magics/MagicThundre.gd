@@ -19,7 +19,11 @@ func start_magic(unit):
 	yield(get_tree().create_timer(.6),"timeout")
 	Effects.to_alpha(self,0)
 	yield(get_tree().create_timer(.3),"timeout")
-	unit.damage(1)
+	var dm = 1
+	if unit.data["hp"]>=8: dm = 4
+	elif unit.data["hp"]>=6: dm = 3
+	elif unit.data["hp"]>=3: dm = 2
+	unit.damage(dm)
 	yield(get_tree().create_timer(.6),"timeout")
 	emit_signal("end_magic")
 	queue_free()

@@ -4,6 +4,7 @@ var card_target
 
 func _ready():
 	CardData.card_descriptor = self
+	$Destroyable.text = Lang.get_string("destroy_on_use")
 	modulate.a = 0
 	
 func _process(delta):
@@ -11,6 +12,7 @@ func _process(delta):
 
 func set_target(card_node):
 	card_target = card_node
+	$Destroyable.visible = card_node.data.get("destroy_on_use",false)
 	$Desc.text = Lang.get_card_desc(card_node.data.code)
 	rect_global_position = card_node.rect_global_position
 	rect_global_position.x -= rect_size.x/2

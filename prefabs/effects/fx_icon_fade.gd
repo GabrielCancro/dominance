@@ -5,7 +5,6 @@ var mov = 100
 var images = ["chest","explode","gold1","house","market","militia","thundre","soldier","wind"]
 
 func _ready():
-	randomize()
 	modulate.a = 0
 	yield(get_tree().create_timer(1.5),"timeout")
 	start_position = rect_global_position

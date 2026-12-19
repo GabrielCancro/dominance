@@ -14,7 +14,6 @@ var cards = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	randomize()
 	CardData.DeckNode = self
 	if LevelManager.current_level_data.name=="P1": cards = ["militia","teasure","gold2","wind","house","militia","market","gold2","house","teasure"]
 	else: cards.shuffle()

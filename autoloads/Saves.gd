@@ -35,7 +35,11 @@ func load_store_data():
 	file.open("user://store_dominance.res", File.READ)
 	var loaded_data = str2var(file.get_as_text())
 	file.close()
-	if(!loaded_data): 
+	if(loaded_data):
+		if "upg_gold_five_days" in loaded_data.upgrades_unlocked:
+			loaded_data.upgrades_unlocked.erase("upg_gold_five_days")
+			loaded_data.upgrades_unlocked.append("upg_gold_three_days")
+	else: 
 		savedData = default_data.duplicate(true)
 		if("es" in OS.get_locale()): savedData.language = "es"
 		save_store_data()

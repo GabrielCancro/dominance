@@ -12,9 +12,10 @@ func add_hp(val=1):
 	hp = min(hpm, hp+val)
 	$hp.text = str(hp)+"/"+str(hpm)
 
-func damage(dam):
-	hp -= dam
+func damage():
+	hp -= 1
 	Sounds.play_sound("tower1")
+	Effects.float_damage_fx(1, rect_global_position)
 	Effects.shake(self,1,.3)
 	Effects.colorization(self,Color(1,.2,.2,1))
 	$hp.text = str(hp)+"/"+str(hpm)
